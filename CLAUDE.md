@@ -4,7 +4,7 @@
 
 - 純靜態：`index.html`（CSS）＋`data.js`（計算引擎 `window.CRP`，node 可 require）＋`app.js`（畫面）＋`watermark.js`（`TOOL_WATERMARK` 馬克老師浮水印，列印用）＋`manual.html`＋PWA。
 - 本機預覽 port **8929**（`.claude/launch.json` 的 `crowdfunding-reward-planner`）。visitor-badge `m255525.crowdfundingrewardplanner`（手冊 `.manual`）。
-- 尚未上線。上線後在這裡記網址與日期；改版要升 `service-worker.js` 的 `CACHE_NAME` 再 push。
+- **2026-12-02 已上線** <https://m255525.github.io/crowdfunding-reward-planner/>（`publish.mjs`：建 repo＋push → 開 Pages → 補 master 部署規則 → workflow_dispatch）。程式牆 `REPO_META`、github-dashboard、AI 工具導航已登記。改版後升 `service-worker.js` 的 `CACHE_NAME` 再 push。
 
 ## 規則（`data.js`，改了跑 `node tools/test_engine.mjs`）
 - 每份實拿＝售價 − 售價×(平台%＋金流%) − 售價×稅率÷(100＋稅率)（內含）− 件數×單位成本×(1＋備品%) − 贈品 − 運費包材。
