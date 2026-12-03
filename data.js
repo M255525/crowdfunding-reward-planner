@@ -167,14 +167,33 @@ function cleanAiCopy(j, n){
   return out;
 }
 
-// 虛構示意範例
+// 虛構示意範例（依台灣常見募資提案類型；數字皆虛構，只示範方案結構）
+function T(name, price, units, extra, ship, share, limit){ return {name:name, price:price, units:units, extra:extra, ship:ship, share:share, limit:limit}; }
 var PRESETS = [
-  {id:'gadget', name:'設計小家電（虛構示意）', v:{goal:800000, retail:2490, platform:8, payFee:2.5, tax:5, risk:3, unitCost:620, spare:3, moq:500, fixVideo:120000, fixDesign:40000, fixSample:90000, fixAds:80000, fixOther:20000, fixMold:250000, adsPct:8, allOrNothing:true},
-    tiers:[{name:'純支持', price:300, units:0, extra:30, ship:20, share:3, limit:0}, {name:'超早鳥', price:1590, units:1, extra:0, ship:120, share:25, limit:150}, {name:'早鳥', price:1790, units:1, extra:0, ship:120, share:35, limit:400}, {name:'雙入組', price:3380, units:2, extra:0, ship:150, share:30, limit:0}, {name:'限量簽名禮盒', price:4990, units:2, extra:300, ship:180, share:7, limit:50}]},
-  {id:'book', name:'插畫書（虛構示意）', v:{goal:300000, retail:680, platform:8, payFee:2.5, tax:5, risk:2, unitCost:180, spare:5, moq:1000, fixVideo:20000, fixDesign:50000, fixSample:15000, fixAds:20000, fixOther:5000, fixMold:0, adsPct:3, allOrNothing:true},
-    tiers:[{name:'電子版', price:350, units:0, extra:0, ship:0, share:10, limit:0}, {name:'早鳥實體書', price:520, units:1, extra:20, ship:65, share:45, limit:300}, {name:'書＋明信片組', price:780, units:1, extra:60, ship:65, share:30, limit:0}, {name:'簽名限量版', price:1280, units:1, extra:150, ship:80, share:15, limit:100}]},
-  {id:'food', name:'在地伴手禮（虛構示意）', v:{goal:200000, retail:480, platform:8, payFee:2.5, tax:5, risk:3, unitCost:150, spare:5, moq:600, fixVideo:30000, fixDesign:25000, fixSample:10000, fixAds:15000, fixOther:5000, fixMold:20000, adsPct:5, allOrNothing:false},
-    tiers:[{name:'嚐鮮一盒', price:420, units:1, extra:0, ship:90, share:30, limit:0}, {name:'早鳥三盒', price:1150, units:3, extra:0, ship:120, share:40, limit:200}, {name:'送禮六盒', price:2200, units:6, extra:40, ship:150, share:30, limit:0}]}
+  {id:'gadget', name:'3C 科技小物', v:{goal:800000, retail:2490, platform:8, payFee:2.5, tax:5, risk:3, unitCost:620, spare:3, moq:500, fixVideo:120000, fixDesign:40000, fixSample:90000, fixAds:80000, fixOther:20000, fixMold:250000, adsPct:8, allOrNothing:true},
+    tiers:[T('純支持', 300, 0, 30, 20, 3, 0), T('超早鳥', 1590, 1, 0, 120, 25, 150), T('早鳥', 1790, 1, 0, 120, 35, 400), T('雙入組', 3380, 2, 0, 150, 30, 0), T('限量簽名禮盒', 4990, 2, 300, 180, 7, 50)]},
+  {id:'appliance', name:'居家家電', v:{goal:7500000, retail:12900, platform:8, payFee:2.5, tax:5, risk:3, unitCost:4800, spare:2, moq:400, fixVideo:200000, fixDesign:60000, fixSample:150000, fixAds:200000, fixOther:30000, fixMold:600000, adsPct:10, allOrNothing:true},
+    tiers:[T('超早鳥單機', 8990, 1, 0, 300, 25, 100), T('早鳥單機', 9490, 1, 0, 300, 35, 300), T('單機＋一年份濾網', 10990, 1, 900, 300, 25, 0), T('雙機組', 17980, 2, 0, 450, 15, 0)]},
+  {id:'sleep', name:'寢具睡眠', v:{goal:2200000, retail:3680, platform:8, payFee:2.5, tax:5, risk:4, unitCost:1100, spare:3, moq:500, fixVideo:100000, fixDesign:40000, fixSample:60000, fixAds:120000, fixOther:20000, fixMold:150000, adsPct:10, allOrNothing:true},
+    tiers:[T('超早鳥枕頭', 2390, 1, 0, 150, 25, 200), T('早鳥枕頭', 2590, 1, 0, 150, 30, 500), T('雙人枕組', 4980, 2, 0, 200, 35, 0), T('雙枕＋枕套組', 5980, 2, 400, 200, 10, 0)]},
+  {id:'apparel', name:'鞋服包款', v:{goal:1600000, retail:2990, platform:8, payFee:2.5, tax:5, risk:4, unitCost:850, spare:5, moq:500, fixVideo:80000, fixDesign:50000, fixSample:60000, fixAds:100000, fixOther:20000, fixMold:80000, adsPct:8, allOrNothing:true},
+    tiers:[T('超早鳥一雙', 1980, 1, 0, 100, 25, 200), T('早鳥一雙', 2180, 1, 0, 100, 35, 500), T('兩雙組（可混色）', 4160, 2, 0, 120, 30, 0), T('三雙家庭組', 5990, 3, 0, 150, 10, 0)]},
+  {id:'book', name:'出版品・插畫書', v:{goal:300000, retail:680, platform:8, payFee:2.5, tax:5, risk:2, unitCost:180, spare:5, moq:1000, fixVideo:20000, fixDesign:50000, fixSample:15000, fixAds:20000, fixOther:5000, fixMold:0, adsPct:3, allOrNothing:true},
+    tiers:[T('電子版', 350, 0, 0, 0, 10, 0), T('早鳥實體書', 520, 1, 20, 65, 45, 300), T('書＋明信片組', 780, 1, 60, 65, 30, 0), T('簽名限量版', 1280, 1, 150, 80, 15, 100)]},
+  {id:'calendar', name:'日曆', v:{goal:800000, retail:690, platform:8, payFee:2.5, tax:5, risk:2, unitCost:160, spare:5, moq:2000, fixVideo:30000, fixDesign:60000, fixSample:15000, fixAds:30000, fixOther:5000, fixMold:0, adsPct:5, allOrNothing:true},
+    tiers:[T('早鳥一本', 520, 1, 0, 65, 40, 1000), T('一般一本', 590, 1, 0, 65, 25, 0), T('兩本送禮組', 1100, 2, 0, 80, 25, 0), T('日曆＋周邊組', 990, 1, 120, 80, 10, 300)]},
+  {id:'boardgame', name:'桌遊', v:{goal:1600000, retail:1980, platform:8, payFee:2.5, tax:5, risk:3, unitCost:520, spare:5, moq:1000, fixVideo:60000, fixDesign:150000, fixSample:50000, fixAds:60000, fixOther:20000, fixMold:60000, adsPct:6, allOrNothing:true},
+    tiers:[T('純支持（名字放說明書）', 300, 0, 20, 20, 5, 0), T('早鳥基本版', 1380, 1, 0, 120, 40, 500), T('基本版', 1580, 1, 0, 120, 20, 0), T('豪華版（含擴充＋金屬配件）', 2680, 1, 450, 150, 35, 0)]},
+  {id:'outdoor', name:'戶外露營', v:{goal:2300000, retail:5980, platform:8, payFee:2.5, tax:5, risk:3, unitCost:1700, spare:3, moq:400, fixVideo:120000, fixDesign:50000, fixSample:80000, fixAds:100000, fixOther:20000, fixMold:200000, adsPct:8, allOrNothing:true},
+    tiers:[T('超早鳥', 3980, 1, 0, 250, 25, 150), T('早鳥', 4380, 1, 0, 250, 35, 400), T('單品＋收納袋', 4880, 1, 250, 250, 25, 0), T('雙入露營組', 8480, 2, 250, 350, 15, 0)]},
+  {id:'kitchen', name:'廚具環保', v:{goal:1200000, retail:1190, platform:8, payFee:2.5, tax:5, risk:3, unitCost:320, spare:4, moq:1000, fixVideo:60000, fixDesign:30000, fixSample:40000, fixAds:60000, fixOther:10000, fixMold:120000, adsPct:6, allOrNothing:true},
+    tiers:[T('早鳥一入', 790, 1, 0, 80, 30, 500), T('一般一入', 890, 1, 0, 80, 15, 0), T('雙入組', 1580, 2, 0, 100, 35, 0), T('四入家庭組', 2980, 4, 0, 130, 20, 0)]},
+  {id:'arts', name:'影音藝文表演', v:{goal:600000, retail:1200, platform:8, payFee:2.5, tax:5, risk:2, unitCost:60, spare:0, moq:0, fixVideo:50000, fixDesign:30000, fixSample:0, fixAds:40000, fixOther:20000, fixMold:0, adsPct:5, allOrNothing:true},
+    tiers:[T('純支持（片尾感謝名單）', 300, 0, 10, 0, 20, 0), T('早鳥票', 900, 1, 0, 0, 35, 300), T('票＋專輯', 1600, 1, 250, 65, 30, 0), T('VIP 見面會', 3600, 1, 900, 0, 15, 50)]},
+  {id:'cause', name:'社會議題・公益', v:{goal:300000, retail:0, platform:8, payFee:2.5, tax:5, risk:2, unitCost:0, spare:0, moq:0, fixVideo:20000, fixDesign:10000, fixSample:0, fixAds:10000, fixOther:5000, fixMold:0, adsPct:3, allOrNothing:false},
+    tiers:[T('小額支持', 100, 0, 0, 0, 30, 0), T('感謝卡', 500, 0, 30, 20, 35, 0), T('感謝卡＋帆布袋', 1000, 0, 150, 65, 25, 0), T('企業／團體支持', 3000, 0, 250, 80, 10, 0)]},
+  {id:'food', name:'在地伴手禮', v:{goal:200000, retail:480, platform:8, payFee:2.5, tax:5, risk:3, unitCost:150, spare:5, moq:600, fixVideo:30000, fixDesign:25000, fixSample:10000, fixAds:15000, fixOther:5000, fixMold:20000, adsPct:5, allOrNothing:false},
+    tiers:[T('嚐鮮一盒', 420, 1, 0, 90, 30, 0), T('早鳥三盒', 1150, 3, 0, 120, 40, 200), T('送禮六盒', 2200, 6, 40, 150, 30, 0)]}
 ];
 
 var API = {FIELDS:FIELDS, TIER_FIELDS:TIER_FIELDS, MAX_TIERS:MAX_TIERS, BASE:BASE, TIERS:TIERS, SCEN:SCEN, PRESETS:PRESETS,
