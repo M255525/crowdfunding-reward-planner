@@ -140,8 +140,26 @@ function refresh(){
     '<div class="card"><h3>每個方案賣一份</h3>' + perTable(r) + '</div>' +
     '<div class="card noprint"><h3>🤖 請 AI 用白話解說</h3><p class="small">AI 只解說規則算出來的結果，不改數字。回覆由 AI 產生，可能有錯，請自行查證。沒有金鑰也可以複製提示詞，貼到任何 AI。</p>' +
       '<div class="btns"><button class="btn" data-act="aiExplain">✨ 請 AI 解說</button><button class="btn alt" data-act="aiCopy">📋 複製提示詞</button><button class="btn alt" data-act="copyMd">📄 複製試算（Markdown）</button><button class="btn alt" data-act="exportCsv">⬇ 下載 CSV</button><button class="btn alt" data-act="print">🖨 列印／存 PDF</button></div><div id="aiOut" class="small" style="white-space:pre-wrap;margin-top:.5rem"></div></div>' +
+    relatedHTML() +
     '<p class="small src">平台服務費、金流手續費、營業稅、退款比例都是使用者輸入的假設，各平台收費不同且可能調整；回饋型募資款項是否屬於銷售貨物、要不要開立統一發票，請向國稅局或會計師確認。本試算不是財務或稅務意見。</p>';
   if(keep) $('aiOut').textContent = keep;
+}
+
+// ── 前後搭配的工具（同作者線上工具，新分頁開啟） ──
+var REL_BASE = 'https://m255525.github.io/';
+var RELATED = [
+  ['募資前：把商品和目標想清楚', [
+    ['new-product-dev-system', '新品開發系統化工作坊', '從評論和客戶回饋找痛點，確定這個商品值得做'],
+    ['ecommerce-competitor-analyzer', 'AI 電商競品分析系統', '比價、看競品，決定「主商品市售價」填多少'],
+    ['market-size-estimator', '市場規模估算', '估一年可能有多少人買，檢查募資目標設得合不合理'],
+    ['brand-name-checker', '品牌命名與商標初篩', '幫商品取名，先篩商標和撞名']]],
+  ['募資上線：把消息送出去', [
+    ['social-post-grader', '社群貼文健診站', '募資宣傳貼文發出前先打分數'],
+    ['edm-template-maker', '電子報 EDM 版型產生器', '做早鳥開跑、倒數加碼的電子報']]]
+];
+function relatedHTML(){
+  return '<div class="card noprint related"><h3>🔗 前後搭配的工具</h3><p class="small">同一位作者的線上工具，點了另開新分頁；這裡的試算資料不會帶過去。</p>' +
+    RELATED.map(function(g){ return '<h4>' + g[0] + '</h4><ul class="rel">' + g[1].map(function(t){ return '<li data-rel="' + t[0] + '"><a href="' + REL_BASE + t[0] + '/" target="_blank" rel="noopener">' + esc(t[1]) + ' ↗</a><span>' + esc(t[2]) + '</span></li>'; }).join('') + '</ul>'; }).join('') + '</div>';
 }
 
 // ── 分頁三：募資頁文案（AI） ──
@@ -209,7 +227,7 @@ function aboutHTML(){
   return '<div class="card"><h3>這是什麼</h3><p>群眾募資最常見的誤會是「達標就賺錢」。平台服務費、金流手續費、營業稅、商品成本、運費包材、影片和廣告一路扣下來，剛好達標常常還在虧。這個工具讓你逐檔設定回饋方案，先看每一份實際留下多少，再看要募到多少才不虧、達標 50%～300% 各會怎樣。</p>' +
     '<h4>怎麼算</h4><ul><li>每份實拿＝售價 − 平台費 − 金流費 − 營業稅（售價內含）− 商品成本（含備品）− 其他贈品 − 運費包材。</li><li>募到 R 元時，贊助人數＝R ÷ 平均客單價（依各方案預估占比加權），再扣掉退款與付款失敗。</li><li>總件數不到最低生產量，多做的件數算成庫存成本。</li><li>「沒達標全額退款」時，未達標就拿不到錢，上架前已花的固定成本就是損失。</li><li>不虧線＝利潤剛好為 0 的募資金額。</li></ul>' +
     '<h4>資料與費率</h4><p class="small">本工具不內建任何平台的收費，所有費率、稅率都由你輸入；範例數字全部虛構示意。回饋型募資是否屬於銷售、要不要開立統一發票，各案情況不同，請向國稅局或會計師確認。</p>' +
-    '<p class="small">本工具與任何群眾募資平台無關。詳細步驟請看 <a href="manual.html">📖 操作手冊</a>。</p></div>';
+    '<p class="small">本工具與任何群眾募資平台無關。詳細步驟請看 <a href="manual.html">📖 操作手冊</a>。</p></div>' + relatedHTML();
 }
 
 /* ---------- 彈窗、警語、設定 ---------- */
